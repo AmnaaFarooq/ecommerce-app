@@ -20,14 +20,18 @@ export async function createCheckoutSession(cartItems: any[], customerInfo: any)
     }));
 
     // Add Shipping Fee as a line item
-    lineItems.push({
-      price_data: {
-        currency: "pkr",
-        product_data: { name: "Logistics & Deployment Fee" },
-        unit_amount: 150 * 100,
-      },
-      quantity: 1,
-    });
+  
+lineItems.push({
+  price_data: {
+    currency: "pkr",
+    product_data: { 
+      name: "Logistics & Deployment Fee",
+      images: [], // Added this line to fix the Type Error
+    },
+    unit_amount: 150 * 100,
+  },
+  quantity: 1,
+});
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
